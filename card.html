@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Card</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+    }
+    .card {
+      display: none; /* hidden at first */
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .card img {
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="loadBtn">Show My GitHub Info</button>
+
+  <div class="card" id="userCard">
+    <img id="avatar" src="" alt="avatar">
+    <h3 id="username"></h3>
+    <p>Followers: <span id="followers"></span></p>
+  </div>
+
+  <script>
+    const btn = document.getElementById("loadBtn");
+    const card = document.getElementById("userCard");
+    const avatar = document.getElementById("avatar");
+    const username = document.getElementById("username");
+    const followers = document.getElementById("followers");
+
+    btn.addEventListener("click", function () {
+      const requesturl = 'https://api.github.com/users/beawarevaibhav';
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', requesturl);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+          const data = JSON.parse(this.responseText);
+          avatar.src = data.avatar_url;
+          username.textContent = data.login;
+          followers.textContent = data.followers;
+          card.style.display = "block"; // show the card
+        }
+      };
+      xhr.send();
+    });
+  </script>
+</body>
+</html>

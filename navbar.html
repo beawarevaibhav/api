@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Example</title>
+</head>
+<body>
+  <ul id="navbar" style="list-style: none; display: flex; gap: 20px; font-family: Arial;">
+    <li>Home</li>
+    <li>About</li>
+    <li id="skills">Skills
+      <ul id="skillsMenu" style="display: none; position: absolute; background: #eee; padding: 10px; margin: 0;">
+        <li>Web Development</li>
+        <li>Digital Marketing</li>
+        <li>Backend</li>
+        <li>Python</li>
+      </ul>
+    </li>
+    <li>Portfolio</li>
+  </ul>
+
+  <script>
+    const skills = document.getElementById("skills");
+    const menu = document.getElementById("skillsMenu");
+
+    // Show menu on hover
+    skills.addEventListener("mouseover", () => {
+      menu.style.display = "block";
+    });
+
+    // Hide menu when mouse leaves
+    skills.addEventListener("mouseout", () => {
+      menu.style.display = "none";
+    });
+  </script>
+</body>
+</html>
